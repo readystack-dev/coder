@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "coder",
+  "repo": "https://github.com/coder/coder",
+  "ref": "v2.39.5",
+  "commit": "f11d2a1a30658e891ababd741f48575c63f7eb6d",
+  "tree_listing_sha256": "93e49b640ae1b3b261af2241c56bd673f4ca8ab77ca7d2d52bd2d54852fe521d",
+  "file_count": 12884
+}

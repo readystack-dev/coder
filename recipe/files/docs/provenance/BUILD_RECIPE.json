@@ -1,0 +1,137 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "coder",
+  "image": "readystack/coder:v2.39.5-CE-ubuntu24.04-r1",
+  "build_method": "source-rebuild-go",
+  "source": {
+    "repo": "https://github.com/coder/coder",
+    "ref": "v2.39.5",
+    "ee_strip": [
+      "enterprise",
+      "LICENSE.enterprise"
+    ],
+    "_ee_strip_licence": "Coder Enterprise license (LICENSE.enterprise, which governs the enterprise/ directory)",
+    "_ee_strip_note": "coder's /enterprise/ tree is REAL Enterprise-Edition proprietary code (governed by /LICENSE.enterprise, non-OSS). Removed at acquire (source.ee_strip -> drive.py) BEFORE the CE-audit + tree hash so the packaged source is CE-only. Safe for the build: we compile ./cmd/coder (the AGPL entrypoint), which does not import github.com/coder/coder/v2/enterprise/*. This is DISTINCT from ce_audit_allow (benign OSS artifacts merely NAMED 'enterprise').",
+    "builder_image": "golang:1.26.11-bookworm",
+    "go_version_required": "1.26.10",
+    "_version_note": "v2.36.4 is the LATEST stable GA (gh releases/latest => v2.36.4, published 2026-09-01). go.mod directive is `go 1.26.5`, NO toolchain directive; builder golang:1.26-bookworm with GOTOOLCHAIN=local (set by render_l009_kit) compiles on the current 1.26 stdlib (dominant stale-stdlib CVE remediation). Version is stamped ONLY via ldflags -X github.com/coder/coder/v2/buildinfo.tag=2.36.4 (scripts/version.sh is git-based but honors CODER_FORCE_VERSION; we bypass it entirely and stamp the ldflag directly since the --depth-1 vendored tree has no git tag). -X buildinfo.agpl=true marks the CE/AGPL build.",
+    "vendor_build": {
+      "tooling": [
+        "nodejs"
+      ],
+      "node_version": "22",
+      "cmds": [
+        "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NODE_ENV=production",
+        "corepack enable",
+        "cd site && pnpm install --frozen-lockfile && pnpm build && cd ..",
+        "test -f site/out/index.html || (echo 'FRONTEND BUILD FAILED: site/out/index.html missing' && exit 1)",
+        "mkdir -p site/out/bin && printf 'coder CLI binaries are not bundled in this ReadyStack CE server image; download the coder CLI from the Coder release page or build ./cmd/coder.\\n' > site/out/bin/README.txt"
+      ],
+      "_note": "The web frontend lives in the `site/` SUBDIRECTORY OF THE ALREADY-ACQUIRED source.repo (github.com/coder/coder @ v2.36.4, cloned by acquire) \u2014 there is NO separate frontend repository, URL, or ref; site/ is part of the same source tree, do NOT treat it as an external component to source. GENERATED-embed materialization for the coder server. site/ is a pnpm workspace (packageManager pnpm@10.33.2 via corepack; engines.node >=22 <25 -> node_version 22). `pnpm build` = `NODE_ENV=production pnpm vite build` emitting to site/out (NOT the vite default dist). The Go server embeds it via site/site_embed.go: `//go:build embed` + `//go:embed all:out` + `//go:embed all:out/bin/*` exposing FS() rooted at out. The `all:out/bin/*` glob REQUIRES site/out/bin to be NON-EMPTY or the go build fails (`pattern all:out/bin/*: no matching files`) \u2014 upstream fills it with a slim CLI coder.tar.zst; we drop a README.txt placeholder (the in-app CLI-download convenience is degraded, server health is unaffected). Runs ONLINE in the vendor stage (pnpm registry is the only network). After this, render_l009_kit runs `go get <dep_bumps> && go mod tidy -e && go mod vendor`; site/out is main-module source (site/ is in the module tree) so it survives vendoring and the offline `go build -tags embed ./cmd/coder` compiles cleanly with the frontend present. DO NOT run `make gen` \u2014 protoc/buf/apitypings codegen needs network and the generated files (site/src/api/typesGenerated.ts etc.) are already committed at v2.36.4. nodejs in tooling triggers render_l009_kit's nodesource setup_22.x + corepack apt block; do NOT add pnpm/make/corepack to tooling (render provides git/ca-certs/curl/gnupg/make + node+corepack).",
+      "node_dist": {
+        "version": "22.23.5",
+        "sha256": "c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1"
+      }
+    },
+    "source_date_epoch": 1795849225,
+    "source_date_epoch_provenance": "the time release v2.39.5-CE-ubuntu24.04-r1 was cut (2026-11-28T07:00:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f11d2a1a3065, dated 2026-11-24T21:15:49Z (source.commit_epoch).",
+    "commit": "f11d2a1a30658e891ababd741f48575c63f7eb6d",
+    "source_date_epoch_basis": "release-cut",
+    "commit_epoch": 1795554949
+  },
+  "binaries_from_source": [
+    {
+      "name": "coder",
+      "main_pkg": "./cmd/coder",
+      "cgo_enabled": 0,
+      "build_tags": [
+        "embed",
+        "ts_omit_aws",
+        "ts_omit_bird",
+        "ts_omit_tap",
+        "ts_omit_kube"
+      ],
+      "ldflags": "-s -w -X github.com/coder/coder/v2/buildinfo.tag=@VERSION_BARE@ -X github.com/coder/coder/v2/buildinfo.agpl=true",
+      "out_path": "/usr/local/bin/coder",
+      "verify_subcmd": "version",
+      "_note": "The AGPL/CE entrypoint is ./cmd/coder (NOT ./enterprise/cmd/coder \u2014 that main is stripped). Build tags match scripts/build_go.sh's non-slim release set: `embed` pulls in the go:embed'd frontend (site/out, materialized by vendor_build); ts_omit_* are tailscale size trims upstream ships. ldflags: `-s -w` release strip + buildinfo.tag=version + buildinfo.agpl=true (CE marker). CGO_ENABLED=0 -> fully static ELF (pure-Go lib/pq postgres driver, no sqlite/CGO). `coder version` prints v2.36.4. NOTE: buildinfo.tag is stamped WITHOUT the leading 'v' (2.36.4, not v2.36.4) \u2014 coder's version display + buildinfo.Version() PREPEND their own 'v', so stamping v2.36.4 yields a double-v 'vv2.36.4' (verified in the smoke test). The binary carries the `server` subcommand (entrypoint runs `coder server`)."
+    }
+  ],
+  "runtime_packages": [
+    "base-files",
+    "base-passwd",
+    "ca-certificates",
+    "coreutils",
+    "dash",
+    "gcc-14-base",
+    "git",
+    "libbrotli1",
+    "libbsd0",
+    "libc6",
+    "libcap2",
+    "libcbor0.10",
+    "libcom-err2",
+    "libcurl3t64-gnutls",
+    "libdb5.3t64",
+    "libedit2",
+    "libexpat1",
+    "libffi8",
+    "libfido2-1",
+    "libgcc-s1",
+    "libgmp10",
+    "libgnutls30t64",
+    "libgssapi-krb5-2",
+    "libhogweed6t64",
+    "libidn2-0",
+    "libk5crypto3",
+    "libkeyutils1",
+    "libkrb5-3",
+    "libkrb5support0",
+    "libldap2",
+    "libmd0",
+    "libnettle8t64",
+    "libnghttp2-14",
+    "libp11-kit0",
+    "libpcre2-8-0",
+    "libpsl5t64",
+    "librtmp1",
+    "libsasl2-2",
+    "libsasl2-modules-db",
+    "libselinux1",
+    "libssh-4",
+    "libssl3t64",
+    "libtasn1-6",
+    "libtinfo6",
+    "libudev1",
+    "libunistring5",
+    "libzstd1",
+    "openssh-client",
+    "openssl",
+    "passwd",
+    "tzdata",
+    "zlib1g"
+  ],
+  "runtime_base": {
+    "kind": "chisel",
+    "shell": true,
+    "tools": [
+      "git",
+      "id"
+    ],
+    "slices": [
+      "openssh-client_bins",
+      "openssh-client_config",
+      "libgcc-s1_libs"
+    ],
+    "provides": [
+      "ssh",
+      "scp",
+      "sftp",
+      "ssh-add",
+      "ssh-agent",
+      "ssh-keygen",
+      "ssh-keyscan"
+    ],
+    "packages": "vendored/chisel/packages.tsv"
+  }
+}
