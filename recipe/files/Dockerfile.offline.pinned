@@ -3,7 +3,7 @@
 FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build_coder
 WORKDIR /src
 COPY vendored/coder-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795849225
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796191700
 RUN go build -trimpath -tags "embed ts_omit_aws ts_omit_bird ts_omit_tap ts_omit_kube" -ldflags='-s -w -X github.com/coder/coder/v2/buildinfo.tag=2.39.5 -X github.com/coder/coder/v2/buildinfo.agpl=true' -o /coder ./cmd/coder && /coder version && \
     { readelf -lW /coder | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /coder | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /coder.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
@@ -11,11 +11,11 @@ FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795849225
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796191700
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795849225
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796191700
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'coder:x:999:999::/home/coder:/bin/sh\n' >> /rootfs/etc/passwd && printf 'coder:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/home/coder && chown -R 999:999 /rootfs/home/coder
@@ -33,7 +33,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795849225
+ARG SOURCE_DATE_EPOCH=1796191700
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/home/coder CODER_HTTP_ADDRESS=0.0.0.0:3000 CODER_TELEMETRY_ENABLE=false
 LABEL org.opencontainers.image.licenses="AGPL-3.0"
@@ -41,7 +41,7 @@ LABEL com.readystack.license.disclosure="This image includes Coder (https://gith
 LABEL org.opencontainers.image.title="Coder"
 LABEL org.opencontainers.image.description="Coder lets teams provision secure, remote development environments on demand. Users access consistent workspaces from any device, while administrators manage infrastructure via standard provisioning tools."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/coder"
-LABEL org.opencontainers.image.version="v2.39.5-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="v2.39.5-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.revision="f11d2a1a30658e891ababd741f48575c63f7eb6d"
 LABEL readystack.upstream.source="https://github.com/coder/coder"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/coder"

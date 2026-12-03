@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "coder",
-  "image": "readystack/coder:v2.39.5-CE-ubuntu24.04-r1",
+  "image": "readystack/coder:v2.39.5-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/coder/coder",
@@ -33,8 +33,8 @@
         "sha256": "c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1"
       }
     },
-    "source_date_epoch": 1795849225,
-    "source_date_epoch_provenance": "the time release v2.39.5-CE-ubuntu24.04-r1 was cut (2026-11-28T07:00:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f11d2a1a3065, dated 2026-11-24T21:15:49Z (source.commit_epoch).",
+    "source_date_epoch": 1796191700,
+    "source_date_epoch_provenance": "the time release v2.39.5-CE-ubuntu24.04-r2 was cut (2026-12-02T06:08:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f11d2a1a3065, dated 2026-11-24T21:15:49Z (source.commit_epoch).",
     "commit": "f11d2a1a30658e891ababd741f48575c63f7eb6d",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795554949

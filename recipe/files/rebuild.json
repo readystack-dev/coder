@@ -6,9 +6,9 @@
       "ref": "golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795849225,
-    "tree_hash": "sha256:3f64ad880a7496d4a19bb5bd941dcd4326b4d9f44be0c70634a21f0a6503e48d"
+    "source_date_epoch": 1796191700,
+    "tree_hash": "sha256:42fa62a914311741591e57d5c8eecaaf8905e4096ea34e16d5c16260c2023918"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:998b25e0fa4567e0e24dba1f76f86e137bd25d05b04607925c0bef0ee8e540bd",
-    "image_manifest_digest": "sha256:847ba70c41da2084605dbe17c4dbc5f0625185b138556894ba3b190d75e576a1",
-    "name": "docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:34739faa2b898777afda5973882ae1ee130d35af718350591dcbd0c7f78590d2",
+    "image_manifest_digest": "sha256:d1222c2caa983a5e7c576486df96728dd8d427ddd057ec05be6928c943c78d0c",
+    "name": "docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r2"
   }
 }

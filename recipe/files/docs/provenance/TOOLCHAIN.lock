@@ -31,9 +31,9 @@
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.7",
+      "min_version": "2.6.1-2ubuntu0.8",
       "package": "libexpat1",
-      "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+      "reason": "USN-9276-1: libexpat1 2.6.1-2ubuntu0.7 -> 2.6.1-2ubuntu0.8"
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -54,6 +54,21 @@
       "min_version": "1.20.1-6ubuntu2.12",
       "package": "libkrb5support0",
       "reason": "CVE-2026-107364, CVE-2026-107708, CVE-2026-107778, CVE-2026-107884 \u2026: libkrb5support0 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12"
+    },
+    {
+      "min_version": "1:2.43.0-1ubuntu7.5",
+      "package": "git",
+      "reason": "USN-9303-1: git 1:2.43.0-1ubuntu7.4 -> 1:2.43.0-1ubuntu7.5"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-2",
+      "reason": "USN-9275-1: libsasl2-2 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-modules-db",
+      "reason": "USN-9275-1: libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
     }
   ],
   "binaries_from_component_images": [],
@@ -75,7 +90,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1222,
+  "chain_id": 1373,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -131,7 +146,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -172,9 +187,9 @@
     "go_version_required": "1.26.10",
     "ref": "v2.39.5",
     "repo": "https://github.com/coder/coder",
-    "source_date_epoch": 1795849225,
+    "source_date_epoch": 1796191700,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2.39.5-CE-ubuntu24.04-r1 was cut (2026-11-28T07:00:25Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f11d2a1a3065, dated 2026-11-24T21:15:49Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2.39.5-CE-ubuntu24.04-r2 was cut (2026-12-02T06:08:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f11d2a1a3065, dated 2026-11-24T21:15:49Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NODE_ENV=production",
