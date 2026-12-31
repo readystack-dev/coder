@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:79ecd0a7157c7a4cf3b281ced8465350591bf54fedab540e75374a003e1fde7e",
-      "layout": "bases/golang_1.26.11-bookworm_dc40a13b6130.oci",
-      "ref": "golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0"
+      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c",
+      "layout": "bases/golang_1.26.12-bookworm_3b99e9aac875.oci",
+      "ref": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796335276,
-    "tree_hash": "sha256:528f63b4ddd8a360189ae94d8a9b06d3b5ed56a4492149b13428c7ea8be4504a"
+    "source_date_epoch": 1796786757,
+    "tree_hash": "sha256:6ef2e4872d8f1ad9501f2ba29bc00c2afd02ae51ee7ff0d28337023ed7bb1d7f"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:20a55eef7d464ddc72133b52c7633400d08a8b1881b2e9ea3e3d6fa5a898e64c",
-    "image_manifest_digest": "sha256:6471da69f3c536a766e85404e7e11225978bd5e025ba4717b9a8b0ab9dfdbdcc",
-    "name": "docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:0956efb9e6d4e899d9c497691dc17846cf704e83ab8c349e544aebac017bbb9f",
+    "image_manifest_digest": "sha256:6df1eee538e86c748c6fe208c08677de667734f4292c2d57f0f9d7ab01145489",
+    "name": "docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r4"
   }
 }
