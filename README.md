@@ -2,15 +2,17 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fcoder-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/coder) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/coder)](https://hub.docker.com/r/readystack/coder)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fcoder-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/coder) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/coder)](https://hub.docker.com/r/readystack/coder) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/coder) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # Coder: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/coder:v2.39.5-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [v2.39.5-CE-ubuntu24.04-r4](https://github.com/readystack-dev/coder/releases/tag/v2.39.5-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/coder/tags), manifest digest `sha256:0d365b99894e638c75329ed05593295028bc88772774da6f148d48115e5d3d3d`
+- Image: [`docker.io/readystack/coder:v2.39.5-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/coder/tags), manifest digest `sha256:6df1eee538e86c748c6fe208c08677de667734f4292c2d57f0f9d7ab01145489`
 - Product page: https://readystack.dev/products/coder
+- Source and build recipe: https://readystack.dev/products/coder/recipe
+- Build trail: https://readystack.dev/products/coder/trail/v2.39.5-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=coder
 
 ## The image
@@ -26,6 +28,18 @@ Coder creates development workspaces from templates that administrators maintain
 A typical use: New developers on a large codebase spend days setting up laptops. With Coder, the platform team writes one workspace template; a new developer creates a workspace from it and starts work right away, and workspaces left idle overnight shut down on their own.
 
 From the upstream project's own description: https://github.com/coder/coder, https://coder.com/docs.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-31 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 38 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`coder`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-31; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/coder.
 
 Coder is distributed under its upstream licence (AGPL-3.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
